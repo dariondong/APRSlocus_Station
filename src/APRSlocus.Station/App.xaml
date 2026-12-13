@@ -1,0 +1,30 @@
+<Application x:Class="APRSlocusStation.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:APRSlocusStation.Converters"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Dark.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+            <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+            <conv:NullToVisibilityConverter x:Key="NullToVis" />
+            <conv:InverseNullToVisibilityConverter x:Key="InverseNullToVis" />
+            <conv:StatusToBrushConverter x:Key="StatusBrush" />
+            <conv:StatusToTextConverter x:Key="StatusText" />
+            <conv:SymbolToGlyphConverter x:Key="SymbolGlyph" />
+            <conv:MessageAlignmentConverter x:Key="MsgAlign" />
+            <conv:MessageForegroundConverter x:Key="MsgFg" />
+            <conv:MessageBackgroundConverter x:Key="MsgBg" />
+            <conv:DeliveryToTextConverter x:Key="DeliveryText" />
+            <conv:DeliveryToBrushConverter x:Key="DeliveryBrush" />
+            <conv:UtcToLocalConverter x:Key="UtcLocal" />
+            <conv:SecondsToAgeConverter x:Key="AgeText" />
+            <conv:CountToVisibilityConverter x:Key="CountToVis" />
+            <conv:ZeroCountToVisibilityConverter x:Key="ZeroCountToVis" />
+            <conv:BoolToBrushConverter x:Key="BoolBrush" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

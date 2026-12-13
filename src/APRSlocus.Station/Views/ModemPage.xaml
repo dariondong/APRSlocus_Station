@@ -1,0 +1,217 @@
+<UserControl x:Class="APRSlocusStation.Views.ModemPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:APRSlocusStation.Controls"
+             Background="{StaticResource Bg}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="372" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource Bg2}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20,18,20,24">
+                    <TextBlock Text="调制解调器" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="声卡 · PTT · APRS-IS · KISS" Style="{StaticResource DimText}" Margin="0,3,0,0" />
+
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="3" Height="14" CornerRadius="2" Background="{StaticResource Green}" VerticalAlignment="Center" />
+                                    <TextBlock Text="内置声卡 AFSK" FontWeight="SemiBold" Margin="8,0,0,0" />
+                                </StackPanel>
+                                <Border Background="{StaticResource Surface2}" CornerRadius="7" Padding="8,3" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding AudioStatusDetail}" FontSize="10.5" Foreground="{StaticResource Muted}" />
+                                </Border>
+                            </Grid>
+
+                            <TextBlock Text="输入设备" Style="{StaticResource SettingsLabel}" Margin="0,14,0,5" />
+                            <ComboBox ItemsSource="{Binding AudioInputDevices}" SelectedItem="{Binding SelectedAudioInput, Mode=TwoWay}" />
+                            <TextBlock Text="输出设备" Style="{StaticResource SettingsLabel}" Margin="0,12,0,5" />
+                            <ComboBox ItemsSource="{Binding AudioOutputDevices}" SelectedItem="{Binding SelectedAudioOutput, Mode=TwoWay}" />
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="模式" Style="{StaticResource SettingsLabel}" />
+                                    <ComboBox ItemsSource="{Binding AudioModeDisplay}" SelectedItem="{Binding SelectedAudioMode, Mode=TwoWay}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="PTT" Style="{StaticResource SettingsLabel}" />
+                                    <ComboBox ItemsSource="{Binding PttModeDisplay}" SelectedItem="{Binding SelectedPttMode, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="PTT 串口" Style="{StaticResource SettingsLabel}" Margin="0,12,0,5" />
+                            <ComboBox ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedPttSerialPort, Mode=TwoWay}" />
+
+                            <Grid Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Content="启动 / 停止" Command="{Binding ToggleAudioCommand}" Style="{StaticResource AccentButton}" />
+                                <Button Grid.Column="2" Content="应用" Command="{Binding SaveSettingsCommand}" Padding="18,7" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="3" Height="14" CornerRadius="2" Background="{StaticResource Accent}" VerticalAlignment="Center" />
+                                    <TextBlock Text="APRS-IS" FontWeight="SemiBold" Margin="8,0,0,0" />
+                                </StackPanel>
+                                <Border Background="{StaticResource Surface2}" CornerRadius="7" Padding="8,3" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding AprsIsStatusDetail}" FontSize="10.5" Foreground="{StaticResource Muted}" />
+                                </Border>
+                            </Grid>
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding AprsIsSummary}" Style="{StaticResource MonoText}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="1" Text="{Binding PasscodeText, StringFormat=Passcode  {0}}" Style="{StaticResource DimText}" Margin="10,0,0,0" />
+                            </Grid>
+                            <Button Content="连接 / 断开" Command="{Binding ConnectCommand}" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="3" Height="14" CornerRadius="2" Background="{StaticResource Amber}" VerticalAlignment="Center" />
+                                    <TextBlock Text="KISS TNC" FontWeight="SemiBold" Margin="8,0,0,0" />
+                                </StackPanel>
+                                <Border Background="{StaticResource Surface2}" CornerRadius="7" Padding="8,3" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding KissStatusDetail}" FontSize="10.5" Foreground="{StaticResource Muted}" />
+                                </Border>
+                            </Grid>
+
+                            <CheckBox Content="KISS TCP" IsChecked="{Binding Settings.KissTcpEnabled, Mode=TwoWay}" Margin="0,12,0,0" />
+                            <Grid Margin="0,7,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="86" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding Settings.KissTcpHost, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Grid.Column="2" Text="{Binding Settings.KissTcpPort, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+
+                            <CheckBox Content="串口 KISS" IsChecked="{Binding Settings.KissSerialEnabled, Mode=TwoWay}" Margin="0,12,0,0" />
+                            <Grid Margin="0,7,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="96" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedKissSerialPort, Mode=TwoWay}" />
+                                <TextBox Grid.Column="2" Text="{Binding Settings.KissSerialBaud, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+
+                            <Button Content="保存并连接" Command="{Binding SaveSettingsCommand}" Margin="0,14,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="20,18,20,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <StackPanel>
+                    <TextBlock Text="信号监视" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="Bell 202 AFSK · 1200 / 2200 Hz" Style="{StaticResource DimText}" Margin="0,3,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Border Background="{StaticResource Surface2}" CornerRadius="7" Padding="9,4">
+                        <TextBlock Text="{Binding AudioModeText}" FontSize="10.5" Foreground="{StaticResource Muted}" />
+                    </Border>
+                    <Border Background="{StaticResource AccentSoft}" CornerRadius="7" Padding="9,4" Margin="8,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{Binding AudioConnected, Converter={StaticResource BoolBrush}}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding AudioDemodStatus}" FontSize="10.5" Foreground="{StaticResource Accent}" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{Binding AudioLevelText}" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                               Foreground="{StaticResource Text}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid>
+                        <ctrl:SpectrumControl x:Name="Spectrum" MinHeight="300" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Visibility="{Binding AudioConnected, Converter={StaticResource InverseBoolToVis}}">
+                            <Border Width="54" Height="54" CornerRadius="16" Background="{StaticResource AccentSoft}" HorizontalAlignment="Center">
+                                <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE9D9;" FontSize="22"
+                                           Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="声卡未启动" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,0" />
+                            <TextBlock Text="在左侧选择设备后点击「启动 / 停止」" FontSize="11" Foreground="{StaticResource Dim}"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="4,12,4,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid VerticalAlignment="Center">
+                            <ProgressBar Value="{Binding AudioLevel, Mode=OneWay}" Maximum="1" />
+                        </Grid>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="22,0,0,0">
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="{Binding AudioFrames, StringFormat={}{0:N0}}" Style="{StaticResource MetricValue}" FontSize="17" />
+                                <TextBlock Text="有效帧" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="{Binding AudioBadFrames, StringFormat={}{0:N0}}" Style="{StaticResource MetricValue}" FontSize="17" />
+                                <TextBlock Text="坏帧" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{Binding AudioPeakText}" Style="{StaticResource MetricValue}" FontSize="17" />
+                                <TextBlock Text="峰值" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Height="36" Padding="12,0" VerticalContentAlignment="Center"
+                             Text="{Binding TestFrameText, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="1" Content="发送测试帧" Command="{Binding SendTestFrameCommand}"
+                            Style="{StaticResource AccentButton}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,129 @@
+<UserControl x:Class="APRSlocusStation.Views.PacketsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="196" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20,18,20,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="数据包" Style="{StaticResource PageTitle}" />
+                <Border Style="{StaticResource Pill}" Margin="10,2,0,0">
+                    <TextBlock Text="{Binding PacketLogCount, StringFormat=缓存 {0:N0}}" FontSize="10" Foreground="{StaticResource Muted}" />
+                </Border>
+                <TextBlock Text="{Binding RateText}" FontSize="11" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="14,0,0,0" />
+                <TextBlock Text="{Binding PacketsPerSecond, StringFormat={}{0:F1} pkt/s}" FontSize="11" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="10,0,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <CheckBox Content="暂停滚动" IsChecked="{Binding PacketsPaused, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <Button Content="清空" Command="{Binding ClearPacketsCommand}" Style="{StaticResource DangerButton}" Margin="0,0,8,0" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20,12,20,8">
+            <Grid Width="320">
+                <TextBox x:Name="PacketSearchBox" Height="32" Padding="12,0"
+                         Text="{Binding PacketSearch, UpdateSourceTrigger=PropertyChanged}"
+                         VerticalContentAlignment="Center" />
+                <TextBlock Text="搜索" FontSize="11" Foreground="{StaticResource Dim}"
+                           VerticalAlignment="Center" Margin="13,0,0,0" IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=PacketSearchBox}" Value="">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+            <ComboBox Width="110" Margin="8,0,0,0" ItemsSource="{Binding PacketKindFilters}"
+                      SelectedItem="{Binding PacketKindFilter, Mode=TwoWay}" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="{StaticResource Surface}" BorderBrush="{StaticResource Border}"
+                BorderThickness="0,1,0,1" Padding="16,7" Margin="12,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="82" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="时间" Style="{StaticResource DimText}" />
+                <TextBlock Grid.Column="1" Text="源呼号" Style="{StaticResource DimText}" />
+                <TextBlock Grid.Column="2" Text="类型" Style="{StaticResource DimText}" />
+                <TextBlock Grid.Column="3" Text="链路" Style="{StaticResource DimText}" />
+                <TextBlock Grid.Column="4" Text="摘要" Style="{StaticResource DimText}" />
+            </Grid>
+        </Border>
+
+        <ListView Grid.Row="3" Margin="8,4,8,4" ItemsSource="{Binding PacketsView}"
+                  SelectedItem="{Binding SelectedPacket, Mode=TwoWay}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="64" />
+                            <ColumnDefinition Width="82" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding TimeText}" FontFamily="{StaticResource MonoFont}"
+                                   FontSize="10.5" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Source}" FontFamily="{StaticResource MonoFont}"
+                                   FontSize="11" Foreground="{StaticResource Text}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding Type}" FontSize="10.5"
+                                   Foreground="{StaticResource Accent}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Text="{Binding Channel}" FontSize="10"
+                                   Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="4" Text="{Binding Summary}" FontSize="11"
+                                   Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Border Grid.Row="4" Background="{StaticResource Bg2}" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid Visibility="{Binding SelectedPacket, Converter={StaticResource NullToVis}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="16,8,16,4">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding SelectedPacket.Source}" FontFamily="{StaticResource MonoFont}"
+                                       FontSize="11.5" Foreground="{StaticResource Accent}" />
+                            <TextBlock Text=" &gt; " FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource Dim}" />
+                            <TextBlock Text="{Binding SelectedPacket.Destination}" FontFamily="{StaticResource MonoFont}"
+                                       FontSize="11.5" Foreground="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding SelectedPacket.Path, StringFormat=  路径: {0}}" FontFamily="{StaticResource MonoFont}"
+                                       FontSize="10" Foreground="{StaticResource Dim}" Margin="10,1,0,0" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding SelectedPacket.TimeText}" FontFamily="{StaticResource MonoFont}"
+                                       FontSize="10" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <Button Content="复制原文" Click="CopyRaw_Click" Padding="10,4" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBox Grid.Row="1" Margin="12,0,12,10" Background="{StaticResource Surface}" IsReadOnly="True"
+                             Text="{Binding SelectedPacket.Raw, Mode=OneWay}" TextWrapping="Wrap"
+                             FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource Muted}"
+                             VerticalScrollBarVisibility="Auto" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

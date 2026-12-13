@@ -1,0 +1,24 @@
+<UserControl x:Class="APRSlocusStation.Views.MapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             Background="{StaticResource Bg}">
+    <Grid>
+        <wv2:WebView2 x:Name="Web" DefaultBackgroundColor="#0B1220" />
+        <Border x:Name="LoadingPanel" Background="#E60B1220" VerticalAlignment="Stretch">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="正在加载地图…" FontSize="14" Foreground="{StaticResource Muted}"
+                           HorizontalAlignment="Center" />
+                <TextBlock x:Name="LoadingDetail" Text="MapLibre · WebView2" FontSize="11"
+                           Foreground="{StaticResource Dim}" Margin="0,8,0,0" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+        <Border x:Name="ErrorPanel" Background="{StaticResource Bg}" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
+                <TextBlock Text="地图无法加载" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock x:Name="ErrorText" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                           Margin="0,10,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

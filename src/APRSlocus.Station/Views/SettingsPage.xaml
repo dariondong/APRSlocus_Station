@@ -1,0 +1,824 @@
+<UserControl x:Class="APRSlocusStation.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="26,16">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="设置" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="{Binding ConnectionSummary}" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="刷新设备" Command="{Binding RefreshDevicesCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 设置首页：分类卡片 -->
+        <ScrollViewer x:Name="HubScroll" Grid.Row="1" VerticalScrollBarVisibility="Hidden"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="940" HorizontalAlignment="Stretch" Margin="26,22,26,44">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="16,13">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="9" Height="9" Fill="{StaticResource Green}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding ConnectionSummary}" FontWeight="SemiBold" Margin="9,0,0,0" />
+                            <TextBlock Text="{Binding AprsIsSummary}" Style="{StaticResource DimText}" Margin="12,1,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Button Content="连接 / 断开" Command="{Binding ConnectCommand}" HorizontalAlignment="Right" Padding="10,4" />
+                    </Grid>
+                </Border>
+
+                <UniformGrid Columns="2">
+                    <Button Style="{StaticResource SettingsCard}" Tag="identity" AutomationProperties.AutomationId="CatIdentity" AutomationProperties.Name="电台" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1A3B82F6">
+                                <TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#60A5FA"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="电台" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="呼号 · SSID · 符号" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="location" AutomationProperties.AutomationId="CatLocation" AutomationProperties.Name="定位上报" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1A22C55E">
+                                <TextBlock Text="&#xE81D;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#4ADE80"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="定位上报" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="GPS · 信标 · 高度" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="connection" AutomationProperties.AutomationId="CatConnection" AutomationProperties.Name="连接" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1AA855F7">
+                                <TextBlock Text="&#xE774;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#C084FC"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="连接" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="服务器 · 过滤 · KISS" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="device" AutomationProperties.AutomationId="CatDevice" AutomationProperties.Name="设备" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1A14B8A6">
+                                <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#2DD4BF"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="设备" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="声卡 · PTT · 调制" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="display" AutomationProperties.AutomationId="CatDisplay" AutomationProperties.Name="显示" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1AF59E0B">
+                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#FBBF24"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="显示" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="主题 · 地图 · 台站窗口" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="advanced" AutomationProperties.AutomationId="CatAdvanced" AutomationProperties.Name="高级" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1AEF4444">
+                                <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#F87171"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="高级" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="中继 · APRStt · iGate" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="data" AutomationProperties.AutomationId="CatData" AutomationProperties.Name="数据" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1A0EA5E9">
+                                <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#38BDF8"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="数据" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="缓存 · 保留 · 数据目录" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource SettingsCard}" Tag="about" AutomationProperties.AutomationId="CatAbout" AutomationProperties.Name="关于" Click="OpenCategory">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="38" Height="38" CornerRadius="11" Background="#1A64748B">
+                                <TextBlock Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#CBD5E1"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="关于" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="版本 · 数据目录 · 作者" Style="{StaticResource DimText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="›" FontSize="20" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                </UniformGrid>
+
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 分类详情 -->
+        <Grid x:Name="DetailHost" Grid.Row="1" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="20,10">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="‹ 返回" Click="Back_Click" Padding="10,5" Margin="0,0,14,0" />
+                        <TextBlock x:Name="DetailTitle" Text="设置" FontSize="18" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ScrollViewer x:Name="DetailScroll" Grid.Row="1" VerticalScrollBarVisibility="Hidden"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid MaxWidth="900" HorizontalAlignment="Stretch" Margin="26,22,26,44">
+
+                    <!-- 电台 -->
+                    <StackPanel x:Name="PanelIdentity" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="身份与信标格式" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="呼号 / SSID" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.Callsign, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="目的 tocall" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.Destination, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="位置备注" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.Comment, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="中继路径（射频发送）" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.Path, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Border Style="{StaticResource CardTight}" Margin="0,14,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="56" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="46" Height="46" CornerRadius="9" Background="#F5F5F5" Padding="4">
+                                            <Image x:Name="SettingsSymbolImage" Stretch="Uniform" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="SettingsSymbolName" Text="汽车" FontSize="13" FontWeight="SemiBold" />
+                                            <TextBlock x:Name="SettingsSymbolCode" Text="/ &gt;" Style="{StaticResource MonoText}" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Content="选择图标" Click="PickSymbol_Click" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 定位与信标 -->
+                    <StackPanel x:Name="PanelLocation" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="我的位置" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="纬度" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding InputLatitude, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="经度" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding InputLongitude, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="海拔 (m)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.MyAltitudeMeters, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="6" Content="应用位置" Command="{Binding SetMyPositionCommand}"
+                                            VerticalAlignment="Bottom" Height="31" />
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                    <TextBlock Text="网格：" Style="{StaticResource DimText}" />
+                                    <TextBlock Text="{Binding MyGrid}" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                               Foreground="{StaticResource Accent}" />
+                                </StackPanel>
+                                <Border Style="{StaticResource Divider}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="120" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="启用 GPS" IsChecked="{Binding Settings.GpsEnabled, Mode=TwoWay}" VerticalAlignment="Bottom" />
+                                    <ComboBox Grid.Column="2" ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedGpsSerialPort, Mode=TwoWay}" />
+                                    <TextBox Grid.Column="4" Text="{Binding Settings.GpsBaudRate, UpdateSourceTrigger=PropertyChanged}" ToolTip="波特率" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="位置信标" Style="{StaticResource SectionTitle}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox Content="启用自动信标" IsChecked="{Binding Settings.BeaconEnabled, Mode=TwoWay}" Margin="0,0,20,0" />
+                                    <CheckBox Content="SmartBeaconing" IsChecked="{Binding Settings.BeaconSmart, Mode=TwoWay}" Margin="0,0,20,0" />
+                                    <CheckBox Content="包含速度/航向" IsChecked="{Binding Settings.BeaconIncludeSpeed, Mode=TwoWay}" Margin="0,0,20,0" />
+                                    <CheckBox Content="包含高度" IsChecked="{Binding Settings.BeaconIncludeAltitude, Mode=TwoWay}" />
+                                </StackPanel>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="固定间隔 (秒)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.BeaconIntervalSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="位置模糊 (0–4)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.BeaconAmbiguity, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="上次发送" Style="{StaticResource SettingsLabel}" />
+                                        <TextBlock Text="{Binding LastBeaconText}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 连接 -->
+                    <StackPanel x:Name="PanelConnection" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="APRS-IS" Style="{StaticResource SectionTitle}" />
+                                    <TextBlock Text="{Binding AprsIsStatusDetail}" Style="{StaticResource DimText}" HorizontalAlignment="Right" />
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="服务器" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AprsIsHost, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="端口" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AprsIsPort, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Bottom">
+                                        <CheckBox Content="TLS" IsChecked="{Binding Settings.AprsIsTls, Mode=TwoWay}" Margin="0,0,14,0" />
+                                        <CheckBox Content="自动连接" IsChecked="{Binding Settings.AprsIsAutoConnect, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="130" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="服务端过滤" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AprsIsFilter, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="过滤半径 (km)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.FilterRadiusKm, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Passcode" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding PasscodeText, Mode=OneWay}" IsReadOnly="True" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="外部 TNC（KISS）" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="启用 KISS TCP" IsChecked="{Binding Settings.KissTcpEnabled, Mode=TwoWay}" Margin="0,0,0,6" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="90" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding Settings.KissTcpHost, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox Grid.Column="2" Text="{Binding Settings.KissTcpPort, UpdateSourceTrigger=PropertyChanged}" />
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="110" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="串口 KISS" IsChecked="{Binding Settings.KissSerialEnabled, Mode=TwoWay}" VerticalAlignment="Bottom" />
+                                    <ComboBox Grid.Column="2" ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedKissSerialPort, Mode=TwoWay}" />
+                                    <TextBox Grid.Column="4" Text="{Binding Settings.KissSerialBaud, UpdateSourceTrigger=PropertyChanged}" ToolTip="9600 / 19200 / 38400" />
+                                </Grid>
+                                <CheckBox Content="外部 TNC 使用 9600 G3RUH" IsChecked="{Binding Settings.G3ruh9600, Mode=TwoWay}" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 设备 -->
+                    <StackPanel x:Name="PanelDevice" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="内置声卡 AFSK" Style="{StaticResource SectionTitle}" />
+                                    <TextBlock Text="{Binding AudioStatusDetail}" Style="{StaticResource DimText}" HorizontalAlignment="Right" />
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="150" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="输入设备" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox ItemsSource="{Binding AudioInputDevices}" SelectedItem="{Binding SelectedAudioInput, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="输出设备" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox ItemsSource="{Binding AudioOutputDevices}" SelectedItem="{Binding SelectedAudioOutput, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="模式" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox ItemsSource="{Binding AudioModeDisplay}" SelectedItem="{Binding SelectedAudioMode, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="PTT 方式" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox ItemsSource="{Binding PttModeDisplay}" SelectedItem="{Binding SelectedPttMode, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="PTT 串口" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedPttSerialPort, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="发射前导 (ms)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AudioTxDelayMs, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="6">
+                                        <TextBlock Text="输出幅度 (0–1)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AudioAmplitude, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <CheckBox Content="启用内置声卡" IsChecked="{Binding Settings.AudioEnabled, Mode=TwoWay}" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="调制与 FEC" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="FX.25" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox ItemsSource="{Binding Fx25Modes}" SelectedItem="{Binding SelectedFx25Mode, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
+                                        <CheckBox Content="IL2P" IsChecked="{Binding Settings.Il2pEnabled, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="FX.25 / IL2P / 9600 G3RUH 由外部 KISS TNC 处理；内置声卡当前支持 1200 bd 与 HF 300。" 
+                                           Style="{StaticResource DimText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Hamlib 电台控制" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="88" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="96" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="主机" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.HamlibHost, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="端口" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.HamlibPort, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="频率 (MHz)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding HamlibFrequencyMhz, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="6">
+                                        <TextBlock Text="模式" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.HamlibMode, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Content="应用频率与模式" Command="{Binding ApplyHamlibCommand}" Margin="0,0,8,0" />
+                                    <Button Content="测试 PTT" Command="{Binding TestHamlibPttCommand}" />
+                                </StackPanel>
+                                <TextBlock Text="需先启动 rigctld（默认 127.0.0.1:4532）；PTT 方式选择 Hamlib 后使用。"
+                                           Style="{StaticResource DimText}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 显示 -->
+                    <StackPanel x:Name="PanelDisplay" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="界面与地图" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="界面主题" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox x:Name="ThemeCombo" ItemsSource="{Binding ThemeChoices}" DisplayMemberPath="Label"
+                                                  SelectedValuePath="Value" SelectionChanged="Theme_SelectionChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="界面语言" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox x:Name="LanguageCombo" ItemsSource="{Binding LanguageChoices}" DisplayMemberPath="Label"
+                                                  SelectedValuePath="Value" SelectionChanged="Language_SelectionChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="地图样式" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox x:Name="MapStyleCombo" ItemsSource="{Binding MapStyleChoices}" DisplayMemberPath="Label"
+                                                  SelectedValuePath="Value" SelectionChanged="MapStyle_SelectionChanged" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <StackPanel Width="252" HorizontalAlignment="Left">
+                                        <TextBlock Text="地图引擎" Style="{StaticResource SettingsLabel}" />
+                                        <ComboBox x:Name="EngineCombo" ItemsSource="{Binding MapEngineChoices}"
+                                                  DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                  SelectionChanged="Engine_SelectionChanged" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <CheckBox Content="台站聚合" IsChecked="{Binding Settings.MapClustering, Mode=TwoWay}" Margin="0,0,20,0" />
+                                    <CheckBox Content="显示呼号标签" IsChecked="{Binding Settings.MapShowLabels, Mode=TwoWay}" Margin="0,0,20,0" />
+                                    <CheckBox Content="地图仅显示在线" IsChecked="{Binding Settings.MapShowOnlyOnline, Mode=TwoWay}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="台站窗口与缓存" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="在线窗口 (分钟)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.OnlineWindowMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="台站保留 (天)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.RetentionDays, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="最大台站数" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.MaxStations, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="单台轨迹点上限" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.MaxTrackPoints, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="报文缓存条数" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.PacketLogCapacity, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 高级 -->
+                    <StackPanel x:Name="PanelAdvanced" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="数字中继（Digipeater）" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="110" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="启用中继" IsChecked="{Binding Settings.DigipeaterEnabled, Mode=TwoWay}" VerticalAlignment="Bottom" />
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="别名" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.DigipeaterAlias, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="最大跳数" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.DigipeaterMaxHops, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="6">
+                                        <TextBlock Text="延迟 (ms)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.DigipeaterDelayMs, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="去重窗口 (秒)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.DigipeaterDupeSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="每分钟上限" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.DigipeaterRatePerMinute, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{Binding DigipeaterStatus}" Style="{StaticResource DimText}" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="APRStt（DTMF）" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="启用 APRStt" IsChecked="{Binding Settings.AprsTtEnabled, Mode=TwoWay}" VerticalAlignment="Bottom" />
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="网关纬度" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AprsTtOriginLat, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="网关经度" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AprsTtOriginLon, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="网格单位 (km)" Style="{StaticResource SettingsLabel}" />
+                                        <TextBox Text="{Binding Settings.AprsTtGridKm, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="最近 DTMF" Style="{StaticResource SettingsLabel}" />
+                                        <TextBlock Text="{Binding DtmfDigits}" FontFamily="{StaticResource MonoFont}" FontSize="13"
+                                                   Foreground="{StaticResource Accent}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{Binding AprsTtStatus}" Style="{StaticResource DimText}" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="射频 → 互联网网关" Style="{StaticResource SectionTitle}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox Content="启用 RF → APRS-IS 转递" IsChecked="{Binding Settings.RfToIsGate, Mode=TwoWay}" Margin="0,0,20,0" />
+                                    <TextBlock Text="网关呼号" Style="{StaticResource DimText}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBox Width="180" Text="{Binding Settings.GateCallsign, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 数据 -->
+                    <StackPanel x:Name="PanelData" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="本地数据" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{Binding DataDirectory}" Style="{StaticResource MonoText}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="打开数据目录" Command="{Binding OpenDataFolderCommand}" />
+                                    <Button Content="清空报文" Command="{Binding ClearPacketsCommand}" Margin="8,0,0,0" />
+                                    <Button Content="清空日志" Command="{Binding ClearLogsCommand}" Margin="8,0,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 关于 -->
+                    <StackPanel x:Name="PanelAbout" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Padding="22">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="86" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Image Width="68" Height="68" Stretch="Uniform"
+                                       Source="pack://siteoforigin:,,,/Assets/logo_round.png" VerticalAlignment="Top" />
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="APRSlocus Station" FontSize="23" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding VersionText, StringFormat=版本 {0}}" Style="{StaticResource DimText}" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding RuntimeText, StringFormat=运行环境  {0}}" Style="{StaticResource DimText}" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding OsText}" Style="{StaticResource DimText}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding WebView2Text}" Style="{StaticResource DimText}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="项目信息" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="作者" Style="{StaticResource DimText}" />
+                                    <TextBlock Grid.Column="1" Text="Darion (BG7LZQ)" Margin="0,0,0,8" />
+                                    <TextBlock Grid.Row="1" Text="tocall" Style="{StaticResource DimText}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TocallText}" FontFamily="{StaticResource MonoFont}" Margin="0,0,0,8" />
+                                    <TextBlock Grid.Row="2" Text="许可" Style="{StaticResource DimText}" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="GNU General Public License v3.0" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="链接与更新" Style="{StaticResource SectionTitle}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="官网" Command="{Binding OpenWebsiteCommand}" Margin="0,0,8,0" />
+                                    <Button Content="GitHub" Command="{Binding OpenGitHubCommand}" Margin="0,0,8,0" />
+                                    <Button Content="检查更新" Command="{Binding CheckUpdateCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="数据位置" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{Binding DataDirectory, StringFormat=数据目录  {0}}" Style="{StaticResource MonoText}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding SettingsPath, StringFormat=配置文件  {0}}" Style="{StaticResource MonoText}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                <TextBlock Text="{Binding DatabasePath, StringFormat=数据库    {0}}" Style="{StaticResource MonoText}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Content="打开数据目录" Command="{Binding OpenDataFolderCommand}" Margin="0,0,8,0" />
+                                    <Button Content="复制关于信息" Command="{Binding CopyAboutCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="重新运行首次设置向导" Command="{Binding ResetOobeCommand}"
+                                HorizontalAlignment="Left" Margin="2,14,0,0" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>
